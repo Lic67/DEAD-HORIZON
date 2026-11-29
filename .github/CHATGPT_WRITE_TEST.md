@@ -1,0 +1,1 @@
+Temporary write-permission verification for the DEAD HORIZON project. This file is removed immediately after the test.
