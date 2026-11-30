@@ -38,3 +38,14 @@ Scope: static frontend, Supabase public schema/RLS/grants and advisors. No gamep
 - End-to-end auth/profile/character/inventory/sync tests, persistence recovery tests, rerun advisors.
 
 Stage I is not complete. Stages II–XII have not been started.
+
+## Additional verification (2026-11-30)
+- Project state: ACTIVE_HEALTHY, PostgreSQL 17.12. This confirms service availability only, not backup/restore coverage.
+- RLS catalog audit confirmed ownership predicates for characters, inventory, game_events, player_quests, story_access, players and location-scoped chat. No public write policies found for catalog/locations/quests.
+- `characters_update_own` still lets the owner directly alter gameplay fields; `inventory_insert_own`/`inventory_update_own` similarly allow client-authoritative inventory. This is a functional integrity vulnerability, not an ownership isolation bypass. Removing these write policies now would break the current app sync and could strand user progress; they must be replaced with tested server-side operations before revocation.
+- `players_create_own` currently validates `auth_user_id = auth.uid()`; players update policy has been removed. Column grants still exist, but without an update policy the self-update is blocked by RLS.
+- Confirmed no deployed Edge Functions. Server-validated game operations do not yet exist.
+- Auth configuration and backup restore coverage cannot be verified through currently available project tools; no destructive restore was attempted.
+- A manual two-account, recovery, offline, realtime and browser abuse test gate is documented in `docs/STAGE-I-VERIFICATION-CHECKLIST.md`.
+
+Stage I remains open. Blocking exit criteria: Auth breached-password setting/email confirmation tests, backup/restore drill, two-account RLS tests, client-authoritative game state replacement and end-to-end recovery validation. No later stages started.
