@@ -5,14 +5,17 @@ Standalone static map console isolated on branch `greyhaven-map-system`.
 ## Features
 - Leaflet map using OpenStreetMap tiles
 - Layer visibility, color, opacity, lock, rename, delete, reorder
-- Marker placement, editing, popup and deletion
-- Basic NPC entries and map pinning
-- JSON import/export
+- Marker placement with layer selection, faction, category, description and optional image URL
+- Marker/NPC/territory inspection and editing
+- Territory polygons, including image URL, notes and faction ownership
+- Coordinate validation when editing map objects
+- Search, faction and object-type filters
+- JSON import/export and NPC registry import
 - Browser local storage
-- Responsive layout
+- Responsive layout/mobile controls
 
 ## Hosting
-GitHub Pages workflow included. Requires Pages to be enabled in repository settings (Settings > Pages > Build and deployment > GitHub Actions).
+Deployment is intentionally isolated from the main DEAD-HORIZON website. Do not configure this branch to overwrite the main Pages deployment.
 
-## Important
+## Data and privacy
 Data currently lives in browser localStorage and is NOT synchronized, encrypted, or protected by authentication. Export backups. Do not enter sensitive secrets or private master notes. OSM tile service usage limits and attribution apply.
