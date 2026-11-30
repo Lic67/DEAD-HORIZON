@@ -21,3 +21,8 @@ Deployment is intentionally isolated from the main DEAD-HORIZON website. Do not 
 
 ## Data and privacy
 Data currently lives in browser localStorage and is NOT synchronized, encrypted, or protected by authentication. Export backups. Do not enter sensitive secrets or private master notes. OSM tile service usage limits and attribution apply.
+
+
+## Original Greyhaven cartography
+
+The map editor now uses a self-contained SVG artwork at `map-art.svg` and Leaflet's simple image coordinate system. It does not request OpenStreetMap, Carto, Esri, or real-world geospatial tiles. Coordinates are local image coordinates (Y: 0–1180, X: 0–1280), not latitude/longitude. The visible map is a first coded cartographic draft informed by the archived Greyhaven district-map reference; its district and road geometry must be checked against the canonical source before it is treated as an exact final trace.
