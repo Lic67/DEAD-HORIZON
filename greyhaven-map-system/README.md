@@ -62,5 +62,27 @@ The Data tab accepts a ZIP archive containing a root-level `greyhaven-bundle.jso
 - `portraitAtlas` points to a local image in the ZIP. The atlas is stored locally in this browser and used for NPC `portraitIndex` values (the current atlas layout is 5 columns by 7 rows).
 - Layers are added if their IDs do not already exist. Existing layer settings are not overwritten.
 - Objects are merged by ID when supplied, otherwise by name; existing object IDs are preserved.
-- Supported collections: `npcs`, `markers`, and `zones`. Coordinates use the editor's local image system (Y: 0–1180, X: 0–1280), not geographic latitude/longitude.
+- Supported bundle collections: `npcs`, `markers`, `zones`, and `roads`, plus thematic marker collections `buildings`, `locations`, `loot`, `resources`, `events`, and `factionObjects`. Roads are true polylines, not point markers: each road needs `points: [[Y, X], [Y, X], ...]` with at least two points. Territory contours need at least three points. Coordinates use the editor's local image system (Y: 0–1180, X: 0–1280), not geographic latitude/longitude.
 - Import is additive/update-oriented. Back up the map before importing large updates. Browser storage limits still apply.
+
+
+## Road line example
+
+```json
+{
+  "collections": {
+    "roads": [
+      {
+        "id": "industrial-main-road",
+        "name": "Промышленная магистраль",
+        "category": "МАГИСТРАЛЬ",
+        "layer": "roads",
+        "width": 4,
+        "points": [[420, 180], [435, 330], [470, 510]]
+      }
+    ]
+  }
+}
+```
+
+The coordinates above are only an illustrative schema example, not canonical Greyhaven geography. Do not import sample coordinates into the production map.
