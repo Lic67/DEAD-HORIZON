@@ -50,7 +50,7 @@ async function importBundleFile(file){
    }
    return count;
   }
-  const counts={
+  const countsCollections={};const collectionMap={buildings:'ЗДАНИЕ',locations:'МЕСТО',loot:'ТАЙНИК / ДОБЫЧА',resources:'РЕСУРС',events:'СОБЫТИЕ',factionObjects:'ОБЪЕКТ ГРУППИРОВКИ'};if(data.collections&&typeof data.collections==='object'){for(const [key,items] of Object.entries(data.collections)){if(!Array.isArray(items)||!collectionMap[key])continue;const normalized=items.map(o=>({...o,category:o.category||collectionMap[key],layer:o.layer||key}));countsCollections[key]=await prepare(normalized,'marker')}}const counts={
    npcs:await prepare(data.npcs,'npc'),
    markers:await prepare(data.markers,'marker'),
    zones:await prepare(data.zones,'zone')
