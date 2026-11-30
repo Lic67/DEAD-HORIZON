@@ -26,3 +26,41 @@ Data currently lives in browser localStorage and is NOT synchronized, encrypted,
 ## Original Greyhaven cartography
 
 The map editor now uses a self-contained SVG artwork at `map-art.svg` and Leaflet's simple image coordinate system. It does not request OpenStreetMap, Carto, Esri, or real-world geospatial tiles. Coordinates are local image coordinates (Y: 0–1180, X: 0–1280), not latitude/longitude. The visible map is a first coded cartographic draft informed by the archived Greyhaven district-map reference; its district and road geometry must be checked against the canonical source before it is treated as an exact final trace.
+
+
+## ZIP bundle import (single-file workflow)
+
+The Data tab accepts a ZIP archive containing a root-level `greyhaven-bundle.json` (also accepts `bundle.json` or `manifest.json`). Example:
+
+```json
+{
+  "version": 1,
+  "name": "Greyhaven content update",
+  "layers": [
+    {"id": "buildings", "name": "ЗДАНИЯ", "color": "#c5a36a", "opacity": 0.8, "visible": true}
+  ],
+  "portraitAtlas": "assets/npc-portraits.jpg",
+  "npcs": [
+    {
+      "id": "npc-001",
+      "name": "Example NPC",
+      "faction": "Железный дозор",
+      "role": "Дозорный",
+      "description": "Описание персонажа",
+      "lat": 240,
+      "lng": 520,
+      "layer": "npcs",
+      "portraitIndex": 0
+    }
+  ],
+  "markers": [],
+  "zones": []
+}
+```
+
+- Optional image files can be stored in the ZIP and referenced by `imageAsset`, e.g. `"imageAsset": "assets/warehouse.jpg"`.
+- `portraitAtlas` points to a local image in the ZIP. The atlas is stored locally in this browser and used for NPC `portraitIndex` values (the current atlas layout is 5 columns by 7 rows).
+- Layers are added if their IDs do not already exist. Existing layer settings are not overwritten.
+- Objects are merged by ID when supplied, otherwise by name; existing object IDs are preserved.
+- Supported collections: `npcs`, `markers`, and `zones`. Coordinates use the editor's local image system (Y: 0–1180, X: 0–1280), not geographic latitude/longitude.
+- Import is additive/update-oriented. Back up the map before importing large updates. Browser storage limits still apply.
