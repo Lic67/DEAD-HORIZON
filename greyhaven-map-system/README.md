@@ -7,7 +7,9 @@ Standalone static map console isolated on branch `greyhaven-map-system`.
 - Layer visibility, color, opacity, lock, rename, delete, reorder
 - Marker placement with layer selection, faction, category, description and optional image URL
 - Marker/NPC/territory inspection and editing
-- Territory polygons, including image URL, notes and faction ownership
+- Territory polygons, including image URL, notes, faction ownership and selectable target layer
+- Map locate actions: zoom to polygon bounds or jump to placed object coordinates
+- Dedicated NPC placement mode with on-map coordinates and role/image fields
 - Coordinate validation when editing map objects
 - Search, faction and object-type filters
 - JSON import/export and NPC registry import
