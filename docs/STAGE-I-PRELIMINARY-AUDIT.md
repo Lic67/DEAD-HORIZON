@@ -68,3 +68,11 @@ Stage I remains open. Blocking exit criteria: Auth breached-password setting/ema
 - player_quests and story_access are read-only to authenticated clients under current policy set; profiles and bot_settings have RLS but no policies (deny by default).
 - DB-level integrity constraints include health/stamina/hunger/thirst bounds, nonnegative credits and game_day >= 1, inventory quantity > 0 and uniqueness per character/item, and chat message length. These constraints are useful but do not prevent owners from setting otherwise valid arbitrary gameplay values.
 - No destructive policy or gameplay write revocation performed: app's current persistence is dependent on those writes, and backup/recovery and regression test gate is not yet passed.
+
+
+## Repeat audit — 2026-11-30 10:43 local follow-up
+- Supabase Security Advisor still reports leaked-password protection disabled (WARN); this remains a dashboard/plan-gated blocker.
+- RLS policy catalog re-read: characters UPDATE remains owner-scoped but client-authoritative; inventory CRUD remains owner-scoped but client-authoritative; chat INSERT is owner/current-location/active-character scoped; chat SELECT location-scoped for an active owned character; game_events insert/read scoped to owned character; players insert/read own only.
+- Advisor Health remains clean (no findings); no Edge Functions exist; migrations are present through stage_i_privilege_hardening_20261130.
+- profiles and bot_settings remain RLS-enabled with no policies (deny-by-default); kept intentionally rather than granting access.
+- This repeat review does not certify backup, restore, signup-email, multi-account isolation, offline reconciliation, or abuse controls; these require user/dashboard or isolated test environment validation.
