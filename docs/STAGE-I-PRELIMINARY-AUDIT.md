@@ -49,3 +49,15 @@ Stage I is not complete. Stages II–XII have not been started.
 - A manual two-account, recovery, offline, realtime and browser abuse test gate is documented in `docs/STAGE-I-VERIFICATION-CHECKLIST.md`.
 
 Stage I remains open. Blocking exit criteria: Auth breached-password setting/email confirmation tests, backup/restore drill, two-account RLS tests, client-authoritative game state replacement and end-to-end recovery validation. No later stages started.
+
+## Static client review — app.js (2026-11-30)
+- Client-authoritative sync is confirmed in source: direct UPDATE to characters for health/stamina/hunger/thirst/day/status/name; inventory upsert/delete; direct chat inserts; direct location updates. Ownership policies alone do not enforce gameplay legitimacy.
+- Local state and server state have separate mutation/sync paths. Remote character loading maps hunger/thirst inversely into local food/water. Reconciliation has not been exercised and must be tested before altering this flow.
+- Sync persists character values and inventory, but not the character's location in the periodic sync payload; movement uses a separate direct update call. This separation increases risk of stale state/partial failure.
+- Remote inventory sync upserts existing catalog items and removes items whose local quantity is absent/zero; unknown local items without catalog matches are skipped. This needs an explicit reconciliation test before modifying inventory logic.
+- Auth state callback is deferred with setTimeout to avoid work directly in the auth callback. Profile load and remote sync still lack automated regression tests.
+- Client includes publishable Supabase key only; no service-role key observed in app.js/index.html. Publishable keys are intended for client exposure; security relies on RLS.
+- Chat client-side throttle (1.8 sec) is not a server-side abuse control. Message size is client-limited to 500 characters; verify DB/server enforcement.
+- Presence and realtime functionality are browser/session dependent and still require multi-user test.
+- Audio is generated locally using Web Audio API, not external media assets; browser gesture and device restrictions need testing.
+- Stage I has not been completed. No code change was made during this source review to avoid introducing an untested auth/sync regression.
