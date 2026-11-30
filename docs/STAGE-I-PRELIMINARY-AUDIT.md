@@ -1,6 +1,6 @@
 # DEAD HORIZON — Stage I preliminary audit (2026-11-30)
 
-Scope: repository `main`, frontend/auth flow, public Supabase schema, RLS policies, effective table privileges, Supabase security/performance/health advisors. This is a read-only audit; no live data or settings were modified.
+Scope: repository `main`, frontend/auth flow, public Supabase schema, RLS policies, effective table privileges, Supabase security/performance/health advisors. This began as a read-only audit. A non-destructive performance index was added after verification (see change log below). No game data was modified.
 
 ## Current baseline
 - Public GitHub repository; static frontend (`index.html`, `styles.css`, `app.js`), no build pipeline or test suite detected at repository root.
@@ -20,14 +20,14 @@ Scope: repository `main`, frontend/auth flow, public Supabase schema, RLS polici
 ### Medium — investigate/fix in Stage I
 4. **RLS advisor findings:** `profiles` and `bot_settings` have RLS enabled but no policies. This is currently deny-by-policy behavior; confirm intended access model before adding any policy.
 5. **Radio/chat policy limitation:** current chat read policy appears scoped to messages in the location of the querying user's own active character. This likely prevents players from reading messages posted by other characters in that location. Leave functional redesign for the appropriate later roadmap stage.
-6. **Missing index:** advisor flags `chat_messages.character_id` foreign key as unindexed.
+6. **Resolved:** added a non-destructive index on `chat_messages.character_id`; verified it exists in PostgreSQL.
 7. **Static frontend dependency:** Supabase JS is loaded from a CDN without a locally pinned dependency/lockfile or automated checks.
 8. **Legacy/contradictory README:** claims the build is not multiplayer and that server features will be added later, despite current server-backed profile, presence and chat code. Documentation needs updating after repairs.
 9. **Persistence risk in frontend:** localStorage and remote sync coexist; inspect error/reconciliation behavior and verify that offline changes cannot silently overwrite newer server data.
 
-## Advisor snapshot
+## Advisor snapshot (initial)
 - Security: 2 informational RLS-without-policy findings (`profiles`, `bot_settings`); 1 warning (leaked-password protection disabled).
-- Performance: 1 missing FK index (`chat_messages.character_id`); six unused-index suggestions were noted, but **do not remove indexes solely on a short/early usage sample**.
+- Performance (initial): missing index on `chat_messages.character_id`; index added and verified. Seven unused-index notices are now advisory; **do not remove indexes solely on a short/early usage sample**.
 - Health: no findings returned.
 - Edge functions: none deployed.
 
@@ -39,4 +39,4 @@ Scope: repository `main`, frontend/auth flow, public Supabase schema, RLS polici
 5. Test sign-up/login, profile bootstrap, sync and data recovery.
 6. Re-run security/performance/health advisors and verify every change.
 
-No changes were made to canonical Greyhaven geography or to stages II–XII.
+## Change log\n- Added `chat_messages_character_id_idx` on `public.chat_messages(character_id)` using an idempotent migration. Confirmed the index definition in `pg_indexes`. No table rows were changed.\n\nNo changes were made to canonical Greyhaven geography or to stages II–XII.
