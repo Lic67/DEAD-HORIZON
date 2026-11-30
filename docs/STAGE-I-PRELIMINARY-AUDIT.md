@@ -40,3 +40,10 @@ Scope: repository `main`, frontend/auth flow, public Supabase schema, RLS polici
 6. Re-run security/performance/health advisors and verify every change.
 
 ## Change log\n- Added `chat_messages_character_id_idx` on `public.chat_messages(character_id)` using an idempotent migration. Confirmed the index definition in `pg_indexes`. No table rows were changed.\n\nNo changes were made to canonical Greyhaven geography or to stages II–XII.
+
+
+## Additional access review
+- Effective table-level grants were checked for `anon` and `authenticated`. Anonymous table-level CRUD is not granted on the player/game tables; public SELECT access is limited to catalog/location/active-quest tables, and is additionally governed by RLS. Authenticated access uses table/column grants plus RLS policies.
+- `profiles` and `bot_settings` have no table-level access for anon or authenticated and no RLS policies; this is deny-by-default, not a discovered open read path.
+- No database triggers were found in the public schema during this review.
+- Auth settings, SMTP delivery, backup availability, and restore procedure remain unverified and require access to dashboard settings or a real end-to-end test. Do not claim these are fixed.
