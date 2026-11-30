@@ -1,24 +1,18 @@
-# GREYHAVEN MAP SYSTEM — prototype
+# GREYHAVEN MAP SYSTEM — prototype v2
 
-An experimental standalone map console developed as a separate branch in DEAD-HORIZON.
+Standalone static map console isolated on branch `greyhaven-map-system`.
 
-## Prototype features
-- Leaflet + OpenStreetMap base layer
-- Layer visibility toggles and layer creation/removal
-- Marker placement, popup, deletion
-- JSON export/import
-- Browser-local persistence (localStorage)
-- Responsive sidebar layout
+## Features
+- Leaflet map using OpenStreetMap tiles
+- Layer visibility, color, opacity, lock, rename, delete, reorder
+- Marker placement, editing, popup and deletion
+- Basic NPC entries and map pinning
+- JSON import/export
+- Browser local storage
+- Responsive layout
 
-## Run
-Open `index.html` in a browser. Network access is required for Leaflet and map tiles.
+## Hosting
+GitHub Pages workflow included. Requires Pages to be enabled in repository settings (Settings > Pages > Build and deployment > GitHub Actions).
 
-## Important limitations
-- This is a prototype, not yet deployed to GitHub Pages.
-- Data is stored locally in the current browser; it is not synchronized or secured.
-- Do not use this prototype to store secrets or master-only information.
-- Map attribution and OpenStreetMap tile usage policies apply.
-- This project branch does not alter main.
-
-## Next
-Improve editing UX, layer sorting/color/opacity, mobile interactions, authentication and persistent backend, then deploy after testing.
+## Important
+Data currently lives in browser localStorage and is NOT synchronized, encrypted, or protected by authentication. Export backups. Do not enter sensitive secrets or private master notes. OSM tile service usage limits and attribution apply.
