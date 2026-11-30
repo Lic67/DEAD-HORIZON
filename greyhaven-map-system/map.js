@@ -11,7 +11,7 @@ async function importBundleFile(file){
   const assetData={};
   async function asset(path){
    if(!path)return '';
-   if(/^data:image\\//i.test(path)||/^https?:\\/\\//i.test(path))return path;
+   if(/^data:image\//i.test(path)||/^https?:\/\//i.test(path))return path;
    if(assetData[path])return assetData[path];
    const entry=zip.file(path);
    if(!entry)throw Error('Не найден файл изображения: '+path);
