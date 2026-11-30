@@ -3,7 +3,7 @@
 Standalone static map console isolated on branch `greyhaven-map-system`.
 
 ## Features
-- Leaflet map using OpenStreetMap tiles
+- Leaflet map using a local SVG base artwork and local X/Y coordinate system
 - Layer visibility, color, opacity, lock, rename, delete, reorder
 - Marker placement with layer selection, faction, category, description and optional image URL
 - Marker/NPC/territory inspection and editing
@@ -20,7 +20,7 @@ Standalone static map console isolated on branch `greyhaven-map-system`.
 Deployment is intentionally isolated from the main DEAD-HORIZON website. Do not configure this branch to overwrite the main Pages deployment.
 
 ## Data and privacy
-Data currently lives in browser localStorage and is NOT synchronized, encrypted, or protected by authentication. Export backups. Do not enter sensitive secrets or private master notes. OSM tile service usage limits and attribution apply.
+Data currently lives in browser localStorage and is NOT synchronized, encrypted, or protected by authentication. Export backups. Do not enter sensitive secrets or private master notes. No external basemap tile service is used.
 
 
 ## Original Greyhaven cartography
