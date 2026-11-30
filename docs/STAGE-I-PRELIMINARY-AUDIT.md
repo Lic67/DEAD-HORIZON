@@ -61,3 +61,10 @@ Stage I remains open. Blocking exit criteria: Auth breached-password setting/ema
 - Presence and realtime functionality are browser/session dependent and still require multi-user test.
 - Audio is generated locally using Web Audio API, not external media assets; browser gesture and device restrictions need testing.
 - Stage I has not been completed. No code change was made during this source review to avoid introducing an untested auth/sync regression.
+
+## Policy and database integrity review — follow-up
+- Policy definitions were re-read directly from pg_policies. Characters and inventory use ownership predicates through players.auth_user_id; chat INSERT additionally checks character ownership, matching location and active status; chat SELECT requires an active owned character in the message location.
+- Public reads are limited by policies to item_catalog and locations, and active quests. No public write policy was found on these tables.
+- player_quests and story_access are read-only to authenticated clients under current policy set; profiles and bot_settings have RLS but no policies (deny by default).
+- DB-level integrity constraints include health/stamina/hunger/thirst bounds, nonnegative credits and game_day >= 1, inventory quantity > 0 and uniqueness per character/item, and chat message length. These constraints are useful but do not prevent owners from setting otherwise valid arbitrary gameplay values.
+- No destructive policy or gameplay write revocation performed: app's current persistence is dependent on those writes, and backup/recovery and regression test gate is not yet passed.
