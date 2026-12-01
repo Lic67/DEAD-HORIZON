@@ -101,3 +101,8 @@ A bundle manifest may include `mapImage` with a path to a JPG, JPEG, PNG, WebP, 
 ## Canonical Greyhaven content seed
 
 On first load after the vector-map update, the editor adds the seven district polygons as editable territory objects, adds the separate vector road overlay with 440 traced road and bridge segments, adds 21 faction and city-service reference markers, and adds 12 supplemental independent survivors, traders, mutants, and false-NPC records. Existing NPC records are retained; their old coordinates are replaced once with distributed points inside the district associated with their faction. The existing portrait atlas remains supported through `portraitIndex` as a fallback when an NPC does not have a direct image URL. The faction distribution is: Iron Watch—Northwest Contour; Kurogane—Northern Plateau coastal area; Last Light—Central District; Crimson Pack—Southwest Sector; Jade Lantern—Eastern Shore; independent records—West District and Southern Port. The Southern Port remains a neutral zone with no dominant faction. The one-time NPC placement marker is stored in the browser state to avoid moving NPCs again after a user edits their positions.
+
+
+## Supplemental visual assets
+
+The 12 supplemental NPC records receive dedicated portraits from `npc-extra-portraits.svg` (4×3 atlas): four independent survivors, three traders, three mutants, and two false-NPC anomalies. The original 35-NPC portrait atlas remains available through the existing `portraitIndex` fallback. City landmarks use category-specific external SVG symbols from `map-icons.svg` for hospitals, medical points, markets, fuel, warehouses, police, fire, schools, water, power, transport, workshops, community sites, and faction bases.
