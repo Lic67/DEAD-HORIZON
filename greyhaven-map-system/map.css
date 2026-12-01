@@ -48,3 +48,6 @@ header{min-width:0;gap:8px}.brand{min-width:0;white-space:nowrap}.status{min-wid
 
 /* Supplemental portraits now use the same cinematic raster treatment as the faction atlas: 3 columns × 2 rows. */
 .npc-extra-atlas{background-image:url('./npc-extra-portraits.svg?v=extra-photo-v1-20261201);background-size:300% 200%;background-position:var(--extra-x) var(--extra-y);background-repeat:no-repeat;image-rendering:auto}
+
+/* Corrected valid URL and six-cell crop for the cinematic supplemental atlas. */
+.npc-extra-atlas{background-image:url("./npc-extra-portraits.svg?v=extra-photo-v2-20261201");background-size:300% 200%;background-position:var(--extra-x) var(--extra-y);background-repeat:no-repeat;image-rendering:auto}
