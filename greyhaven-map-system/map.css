@@ -39,7 +39,7 @@ header{min-width:0;gap:8px}.brand{min-width:0;white-space:nowrap}.status{min-wid
 @media(max-width:600px){.sidebar{width:min(88vw,340px)}.layer{padding:10px}.layerTitle{overflow-wrap:break-word}}
 
 /* Supplemental character portraits: a dedicated 4x3 local vector atlas. */
-.npc-extra-atlas{background-image:url('./npc-extra-portraits.svg?v=extra-portraits-v1-20261201');background-size:400% 300%;background-position:var(--extra-x) var(--extra-y);background-repeat:no-repeat;image-rendering:pixelated}
+.npc-extra-atlas{background-image:url('./npc-extra-portraits.jpg?v=20261201');background-size:300% 200%;background-position:var(--extra-x) var(--extra-y);background-repeat:no-repeat;image-rendering:auto}
 
 /* Category-specific vector map symbols for all seeded city landmarks. */
 .map-object-marker{background:transparent!important;border:0!important;display:flex;align-items:center;justify-content:center}
@@ -47,7 +47,7 @@ header{min-width:0;gap:8px}.brand{min-width:0;white-space:nowrap}.status{min-wid
 .map-object-marker svg use{pointer-events:none}
 
 /* Supplemental portraits now use the same cinematic raster treatment as the faction atlas: 3 columns × 2 rows. */
-.npc-extra-atlas{background-image:url('./npc-extra-portraits.svg?v=extra-photo-v1-20261201);background-size:300% 200%;background-position:var(--extra-x) var(--extra-y);background-repeat:no-repeat;image-rendering:auto}
+.npc-extra-atlas{background-image:url('./npc-extra-portraits.jpg?v=20261201');background-size:300% 200%;background-position:var(--extra-x) var(--extra-y);background-repeat:no-repeat;image-rendering:auto}
 
 /* Corrected valid URL and six-cell crop for the cinematic supplemental atlas. */
-.npc-extra-atlas{background-image:url("./npc-extra-portraits.svg?v=extra-photo-v2-20261201");background-size:300% 200%;background-position:var(--extra-x) var(--extra-y);background-repeat:no-repeat;image-rendering:auto}
+.npc-extra-atlas{background-image:url('./npc-extra-portraits.jpg?v=20261201');background-size:300% 200%;background-position:var(--extra-x) var(--extra-y);background-repeat:no-repeat;image-rendering:auto}
