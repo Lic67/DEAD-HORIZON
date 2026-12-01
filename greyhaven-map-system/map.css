@@ -22,6 +22,7 @@ header{min-width:0;gap:8px}.brand{min-width:0;white-space:nowrap}.status{min-wid
 
 /* Ditherpunk portrait presentation: no atlas indexing; each NPC uses its own stable image URL. */
 .npc-dither{image-rendering:pixelated;filter:none!important;opacity:1!important;border-width:2px!important;border-radius:2px!important;background:#050706;}
+.npc-extra-atlas{background-image:url('./npc-extra-portraits.jpg?v=20261201');background-size:300% 200%;background-position:var(--extra-x) var(--extra-y);background-repeat:no-repeat;image-rendering:auto}
 .npc-missing{display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;color:#8b9b91;border:1px dashed #53645a!important;border-radius:2px!important;background-color:#050706;background-image:repeating-linear-gradient(0deg,transparent 0 3px,#142019 3px 4px),repeating-linear-gradient(90deg,transparent 0 3px,#142019 3px 4px);font-size:8px;letter-spacing:1px;line-height:1.2;overflow:hidden;}
 
 /* Layer list layout repair: keep names on full-width rows and move actions below. */
@@ -39,15 +40,10 @@ header{min-width:0;gap:8px}.brand{min-width:0;white-space:nowrap}.status{min-wid
 @media(max-width:600px){.sidebar{width:min(88vw,340px)}.layer{padding:10px}.layerTitle{overflow-wrap:break-word}}
 
 /* Supplemental character portraits: a dedicated 4x3 local vector atlas. */
-.npc-extra-atlas{background-image:url('./npc-extra-portraits.jpg?v=20261201');background-size:300% 200%;background-position:var(--extra-x) var(--extra-y);background-repeat:no-repeat;image-rendering:auto}
-
 /* Category-specific vector map symbols for all seeded city landmarks. */
 .map-object-marker{background:transparent!important;border:0!important;display:flex;align-items:center;justify-content:center}
 .map-object-marker svg{display:block;width:28px;height:28px;overflow:visible;filter:drop-shadow(0 1px 2px #020906) drop-shadow(0 0 2px #020906)}
 .map-object-marker svg use{pointer-events:none}
 
 /* Supplemental portraits now use the same cinematic raster treatment as the faction atlas: 3 columns × 2 rows. */
-.npc-extra-atlas{background-image:url('./npc-extra-portraits.jpg?v=20261201');background-size:300% 200%;background-position:var(--extra-x) var(--extra-y);background-repeat:no-repeat;image-rendering:auto}
-
 /* Corrected valid URL and six-cell crop for the cinematic supplemental atlas. */
-.npc-extra-atlas{background-image:url('./npc-extra-portraits.jpg?v=20261201');background-size:300% 200%;background-position:var(--extra-x) var(--extra-y);background-repeat:no-repeat;image-rendering:auto}
