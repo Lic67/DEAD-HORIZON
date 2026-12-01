@@ -4,7 +4,7 @@ Standalone static map console isolated on branch `greyhaven-map-system`.
 
 ## Features
 - Leaflet map using a local SVG base artwork and local X/Y coordinate system
-- Layer visibility, color, opacity, lock, rename, delete, reorder
+- Layer visibility, color, opacity, lock, rename, delete, arrow and drag-and-drop reorder with stable map panes
 - Marker placement with layer selection, faction, category, description and optional image URL
 - Marker/NPC/territory inspection and editing
 - Territory polygons, including image URL, notes, faction ownership and selectable target layer
@@ -25,7 +25,7 @@ Data currently lives in browser localStorage and is NOT synchronized, encrypted,
 
 ## Original Greyhaven cartography
 
-The map editor now uses a self-contained SVG artwork at `map-art.svg` and Leaflet's simple image coordinate system. It does not request OpenStreetMap, Carto, Esri, or real-world geospatial tiles. Coordinates are local image coordinates (Y: 0–1180, X: 0–1280), not latitude/longitude. The visible map is a first coded cartographic draft informed by the archived Greyhaven district-map reference; its district and road geometry must be checked against the canonical source before it is treated as an exact final trace.
+The map editor now uses a self-contained SVG artwork at `map-art.svg` and Leaflet's simple image coordinate system. It does not request OpenStreetMap, Carto, Esri, or real-world geospatial tiles. The base is a self-contained dark SVG vector trace of the approved neutral Greyhaven district reference, preserving its seven district layout and coastline/road linework. The map uses the source image's local coordinate space (Y: 0–1206, X: 0–1305), not latitude/longitude. Saved coordinates from the previous 1280×1180 prototype are scaled forward automatically on first load; no external basemap or real-world city data is used.
 
 
 ## ZIP bundle import (single-file workflow)
@@ -62,7 +62,7 @@ The Data tab accepts a ZIP archive containing a root-level `greyhaven-bundle.jso
 - `portraitAtlas` points to a local image in the ZIP. The atlas is stored locally in this browser and used for NPC `portraitIndex` values (the current atlas layout is 5 columns by 7 rows).
 - Layers are added if their IDs do not already exist. Existing layer settings are not overwritten.
 - Objects are merged by ID when supplied, otherwise by name; existing object IDs are preserved.
-- Supported bundle collections: `npcs`, `markers`, `zones`, and `roads`, plus thematic marker collections `buildings`, `locations`, `loot`, `resources`, `events`, and `factionObjects`. Roads are true polylines, not point markers: each road needs `points: [[Y, X], [Y, X], ...]` with at least two points. Territory contours need at least three points. Coordinates use the editor's local image system (Y: 0–1180, X: 0–1280), not geographic latitude/longitude.
+- Supported bundle collections: `npcs`, `markers`, `zones`, and `roads`, plus thematic marker collections `buildings`, `locations`, `loot`, `resources`, `events`, and `factionObjects`. Roads are true polylines, not point markers: each road needs `points: [[Y, X], [Y, X], ...]` with at least two points. Territory contours need at least three points. Coordinates use the editor's local image system (Y: 0–1206, X: 0–1305), not geographic latitude/longitude. Set `mapSize` in new bundles to prevent legacy-coordinate scaling.
 - Import is additive/update-oriented. Back up the map before importing large updates. Browser storage limits still apply.
 
 
@@ -86,3 +86,8 @@ The Data tab accepts a ZIP archive containing a root-level `greyhaven-bundle.jso
 ```
 
 The coordinates above are only an illustrative schema example, not canonical Greyhaven geography. Do not import sample coordinates into the production map.
+
+
+## Default thematic layers
+
+The editor migrates existing browser data forward and ensures these layers exist without deleting user layers: `zones`, `roads`, `buildings`, `locations`, `loot`, `resources`, `events`, `factionObjects`, `npcs`, and `factions`. Layer rows can be reordered by drag-and-drop or the arrow controls. Each layer has its own Leaflet pane; markers, territory polygons, and route polylines follow the same visibility and stacking rules.
