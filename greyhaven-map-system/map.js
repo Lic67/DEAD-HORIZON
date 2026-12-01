@@ -2,65 +2,95 @@
 async function importBundleFile(file){
  if(!file)return;
  if(!window.JSZip){alert('Не удалось загрузить ZIP-модуль. Обновите страницу и попробуйте снова.');return}
+ const previous=state;
+ const previousAtlas=localStorage.getItem('greyhaven_portrait_atlas_data');
+ state=JSON.parse(JSON.stringify(previous));
  try{
   const zip=await JSZip.loadAsync(file);
   const manifestFile=zip.file('greyhaven-bundle.json')||zip.file('bundle.json')||zip.file('manifest.json');
-  if(!manifestFile)throw Error('В архиве не найден greyhaven-bundle.json (или bundle.json).');
+  if(!manifestFile)throw Error('В архиве не найден манифест greyhaven-bundle.json.');
   const data=JSON.parse(await manifestFile.async('string'));
-  if(!data||typeof data!=='object')throw Error('Манифест пакета повреждён.');
-  const assetData={};
+  if(!data||typeof data!=='object'||Array.isArray(data))throw Error('Манифест пакета повреждён.');
+  const assetCache={};
   async function asset(path){
    if(!path)return '';
    if(/^data:image\//i.test(path)||/^https?:\/\//i.test(path))return path;
-   if(assetData[path])return assetData[path];
-   const entry=zip.file(path);
-   if(!entry)throw Error('Не найден файл изображения: '+path);
-   const ext=path.split('.').pop().toLowerCase();
-   const mime=({jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',gif:'image/gif',svg:'image/svg+xml'})[ext]||'application/octet-stream';
-   assetData[path]='data:'+mime+';base64,'+await entry.async('base64');
-   return assetData[path];
+   if(assetCache[path])return assetCache[path];
+   const entry=zip.file(path);if(!entry)throw Error('Не найден файл изображения: '+path);
+   const ext=String(path).split('.').pop().toLowerCase();
+   const mime=({jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',gif:'image/gif',svg:'image/svg+xml'})[ext];
+   if(!mime)throw Error('Неподдерживаемый формат изображения: '+path);
+   assetCache[path]='data:'+mime+';base64,'+await entry.async('base64');
+   return assetCache[path];
   }
-  if(data.portraitAtlas){
-   const atlas=await asset(data.portraitAtlas);
-   if(atlas)localStorage.setItem('greyhaven_portrait_atlas_data',atlas);
-  }
+  let atlasData=null;
+  if(data.portraitAtlas)atlasData=await asset(data.portraitAtlas);
   const incomingLayers=Array.isArray(data.layers)?data.layers:[];
-  incomingLayers.forEach(l=>{
-   if(!l||!l.id||!l.name)return;
-   if(!layerBy(l.id))state.layers.push({id:String(l.id),name:String(l.name),visible:l.visible!==false,color:l.color||'#7fbd91',opacity:Number.isFinite(Number(l.opacity))?Math.max(0,Math.min(1,Number(l.opacity))):.8,locked:false});
-  });
-  const fallbackLayer=(preferred)=>layerBy(preferred)||state.layers.find(l=>!l.locked)||state.layers[0];
-  async function prepare(list,type){
-   if(!Array.isArray(list))return 0;
+  const seenLayerIds=new Set();
+  for(const l of incomingLayers){
+   if(!l||!String(l.id||'').trim()||!String(l.name||'').trim())throw Error('В манифесте есть слой без ID или названия.');
+   const id=String(l.id);
+   if(seenLayerIds.has(id))throw Error('Повторяется ID слоя: '+id);
+   seenLayerIds.add(id);
+   if(!layerBy(id))state.layers.push({id,name:String(l.name),visible:l.visible!==false,color:/^#[0-9a-f]{6}$/i.test(l.color||'')?l.color:'#7fbd91',opacity:Number.isFinite(Number(l.opacity))?Math.max(0,Math.min(1,Number(l.opacity))):.8,locked:false});
+  }
+  const collectionMap={buildings:'ЗДАНИЯ',locations:'ВАЖНЫЕ МЕСТА',loot:'ТАЙНИКИ И ДОБЫЧА',resources:'РЕСУРСЫ',events:'СОБЫТИЯ И ОПАСНОСТИ',factionObjects:'ОБЪЕКТЫ ГРУППИРОВОК',roads:'ДОРОГИ И МАРШРУТЫ'};
+  function ensureLayer(id,name){
+   let l=layerBy(id);
+   if(!l){l={id,name,visible:true,color:'#7fbd91',opacity:.85,locked:false};state.layers.push(l)}
+   return l;
+  }
+  const counts={npcs:0,markers:0,zones:0,roads:0};
+  async function prepare(list,type,defaultLayer){
+   if(list==null)return 0;
+   if(!Array.isArray(list))throw Error('Список '+type+' должен быть массивом.');
    let count=0;
+   const arr=type==='npc'?state.npcs:type==='marker'?state.markers:type==='road'?state.roads:state.zones;
    for(const raw of list){
-    if(!raw||typeof raw!=='object'||!String(raw.name||'').trim())continue;
-    const o={...raw};
+    if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('В списке '+type+' есть повреждённая запись.');
+    const o={...raw};o.name=String(o.name||'').trim();
+    if(!o.name)throw Error('В списке '+type+' есть запись без названия.');
     if(o.imageAsset){o.imageUrl=await asset(o.imageAsset);delete o.imageAsset}
-    const target=fallbackLayer(o.layer||(type==='npc'?'npcs':type==='marker'?'locations':'locations'));
-    if(!target)throw Error('В редакторе нет доступного слоя.');
-    o.layer=layerBy(o.layer)?o.layer:target.id;
-    if(type==='road'&&(!Array.isArray(o.points)||o.points.length<2||o.points.some(p=>!Array.isArray(p)||p.length<2||!Number.isFinite(Number(p[0]))||!Number.isFinite(Number(p[1]))||Number(p[0])<0||Number(p[0])>MAP_H||Number(p[1])<0||Number(p[1])>MAP_W)))throw Error('У дороги «'+o.name+'» некорректная линия (минимум две точки Y/X).');if(type!=='zone'&&type!=='road'&&!validCoord(o.lat??null,o.lng??null))throw Error('Некорректные координаты у объекта «'+o.name+'».');
-    if(type==='zone'&&(!Array.isArray(o.points)||o.points.length<3))throw Error('У территории «'+o.name+'» нет корректного контура.');
-    const arr=type==='npc'?state.npcs:type==='marker'?state.markers:type==='road'?state.roads:state.zones;
-    const existing=arr.find(x=>(o.id&&x.id===o.id)||String(x.name||'').trim().toLowerCase()===String(o.name).trim().toLowerCase());
+    const requested=String(o.layer||defaultLayer||'');
+    const layer=layerBy(requested)||ensureLayer(requested||defaultLayer||'locations',requested||collectionMap[defaultLayer]||'ОБЪЕКТЫ');
+    o.layer=layer.id;
+    if(type==='road'||type==='zone'){
+     const min=type==='road'?2:3;
+     if(!Array.isArray(o.points)||o.points.length<min||o.points.some(p=>!Array.isArray(p)||p.length<2||!Number.isFinite(Number(p[0]))||!Number.isFinite(Number(p[1]))||Number(p[0])<0||Number(p[0])>MAP_H||Number(p[1])<0||Number(p[1])>MAP_W))throw Error('Некорректная геометрия у «'+o.name+'»: требуется '+min+'+ точек Y/X в границах карты.');
+     o.points=o.points.map(p=>[Number(p[0]),Number(p[1])]);
+    }else{
+     if(!validCoord(o.lat??null,o.lng??null))throw Error('Некорректные координаты у «'+o.name+'».');
+     if(type==='marker'&&(o.lat==null||o.lng==null))throw Error('У метки «'+o.name+'» отсутствуют координаты.');
+     o.lat=o.lat==null?null:Number(o.lat);o.lng=o.lng==null?null:Number(o.lng);
+    }
+    const key=o.id?String(o.id):o.name.toLocaleLowerCase('ru');
+    const existing=arr.find(x=>(o.id&&String(x.id)===key)||String(x.name||'').trim().toLocaleLowerCase('ru')===o.name.toLocaleLowerCase('ru'));
     if(existing)Object.assign(existing,o,{id:existing.id});
     else arr.push({...o,id:o.id||crypto.randomUUID()});
     count++;
    }
    return count;
   }
-  const countsCollections={};const collectionMap={buildings:'ЗДАНИЕ',locations:'МЕСТО',loot:'ТАЙНИК / ДОБЫЧА',resources:'РЕСУРС',events:'СОБЫТИЕ',factionObjects:'ОБЪЕКТ ГРУППИРОВКИ',roads:'ДОРОГА'};if(data.collections&&typeof data.collections==='object'){for(const [key,items] of Object.entries(data.collections)){if(!Array.isArray(items)||!collectionMap[key])continue;if(!layerBy(key))state.layers.push({id:key,name:key.toUpperCase(),visible:true,color:'#7fbd91',opacity:.8,locked:false});const normalized=items.map(o=>({...o,category:o.category||collectionMap[key],layer:o.layer||key}));countsCollections[key]=await prepare(normalized,key==='roads'?'road':'marker')}}const counts={
-   npcs:await prepare(data.npcs,'npc'),
-   markers:await prepare(data.markers,'marker'),
-   roads:await prepare(data.roads,'road'),
-   zones:await prepare(data.zones,'zone')
-  };
+  for(const [key,items] of Object.entries(data.collections||{})){
+   if(!collectionMap[key])continue;
+   if(!Array.isArray(items))throw Error('Коллекция '+key+' должна быть массивом.');
+   ensureLayer(key,collectionMap[key]);
+   const type=key==='roads'?'road':'marker';
+   counts[type==='road'?'roads':'markers']+=await prepare(items,type,key);
+  }
+  counts.npcs+=await prepare(data.npcs,'npc','npcs');
+  counts.markers+=await prepare(data.markers,'marker','locations');
+  counts.zones+=await prepare(data.zones,'zone','locations');
+  counts.roads+=await prepare(data.roads,'road','roads');
   if(!state.layers.length)state.layers=DEFAULT.map(x=>({...x}));
-  persist();
-  alert('Пакет «'+String(data.name||file.name)+'» импортирован. Добавлено или обновлено: '+counts.npcs+' НПС, '+counts.markers+' объектов, '+counts.zones+' территорий, '+counts.roads+' дорог. Слои: '+incomingLayers.length+'.');
- }catch(e){alert('Ошибка импорта пакета: '+e.message)}
- finally{$('importBundle').value=''}
+  if(atlasData)localStorage.setItem('greyhaven_portrait_atlas_data',atlasData);
+  state.roads||=[];persist();
+  alert('Пакет «'+String(data.name||file.name)+'» импортирован. НПС: '+counts.npcs+' · объекты: '+counts.markers+' · территории: '+counts.zones+' · дороги: '+counts.roads+' · новых слоёв: '+incomingLayers.filter(l=>!previous.layers.some(p=>p.id===l.id)).length+'.');
+ }catch(e){
+  state=previous;
+  try{if(previousAtlas===null)localStorage.removeItem('greyhaven_portrait_atlas_data');else localStorage.setItem('greyhaven_portrait_atlas_data',previousAtlas)}catch(_){}
+  alert('Пакет не импортирован: '+e.message+'\nДанные карты оставлены без изменений.');
+ }finally{$('importBundle').value=''}
 }
 function applyPortraitAtlas(){
  const atlas=localStorage.getItem('greyhaven_portrait_atlas_data');
