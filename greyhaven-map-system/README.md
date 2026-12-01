@@ -25,7 +25,7 @@ Data currently lives in browser localStorage and is NOT synchronized, encrypted,
 
 ## Original Greyhaven cartography
 
-The map editor now uses a self-contained SVG artwork at `map-art.svg` and Leaflet's simple image coordinate system. It does not request OpenStreetMap, Carto, Esri, or real-world geospatial tiles. The base is a self-contained dark SVG vector trace of the approved neutral Greyhaven district reference, preserving its seven district layout and coastline/road linework. The map uses the source image's local coordinate space (Y: 0–1206, X: 0–1305), not latitude/longitude. X increases from left to right; Leaflet's Y coordinate increases from the bottom edge upward. Saved coordinates from the previous 1280×1180 prototype are scaled forward automatically on first load; no external basemap or real-world city data is used.
+The map editor now uses a self-contained SVG artwork at `map-art.svg` and Leaflet's simple image coordinate system. It does not request OpenStreetMap, Carto, Esri, or real-world geospatial tiles. The base is a self-contained dark-green SVG vector map traced from the user's approved seven-district Greyhaven reference. It contains independent district shapes, road and bridge linework, coastline strokes, and Russian district labels. The editor uses a 1536×1536 local coordinate plane, not latitude/longitude. X increases from left to right; Leaflet's Y coordinate increases from the bottom edge upward. Older saved coordinates are migrated to the current coordinate plane automatically. A legacy raster override stored under `greyhaven_map_art_data` is cleared at startup so the former paper map cannot reappear. No external basemap or real-world city data is used.
 
 
 ## ZIP bundle import (single-file workflow)
@@ -62,7 +62,7 @@ The Data tab accepts a ZIP archive containing a root-level `greyhaven-bundle.jso
 - `portraitAtlas` points to a local image in the ZIP. The atlas is stored locally in this browser and used for NPC `portraitIndex` values (the current atlas layout is 5 columns by 7 rows).
 - Layers are added if their IDs do not already exist. Existing layer settings are not overwritten.
 - Objects are merged by ID when supplied, otherwise by name; existing object IDs are preserved.
-- Supported bundle collections: `npcs`, `markers`, `zones`, and `roads`, plus thematic marker collections `buildings`, `locations`, `loot`, `resources`, `events`, and `factionObjects`. Roads are true polylines, not point markers: each road needs `points: [[Y, X], [Y, X], ...]` with at least two points. Territory contours need at least three points. Coordinates use the editor's local image system (Y: 0–1206, X: 0–1305), not geographic latitude/longitude. Set `mapSize: {"width": 1305, "height": 1206}` in new bundles to prevent legacy-coordinate scaling.
+- Supported bundle collections: `npcs`, `markers`, `zones`, and `roads`, plus thematic marker collections `buildings`, `locations`, `loot`, `resources`, `events`, and `factionObjects`. Roads are true polylines, not point markers: each road needs `points: [[Y, X], [Y, X], ...]` with at least two points. Territory contours need at least three points. Coordinates use the editor's local image system (Y: 0–1206, X: 0–1305), not geographic latitude/longitude. Set `mapSize: {"width": 1536, "height": 1536}` in new bundles to prevent legacy-coordinate scaling.
 - Import is additive/update-oriented. Back up the map before importing large updates. Browser storage limits still apply.
 
 
@@ -95,4 +95,9 @@ The editor migrates existing browser data forward and ensures these layers exist
 
 ### Canonical map image in ZIP bundles
 
-A bundle manifest may include `mapImage` with a path to a JPG, JPEG, PNG, WebP, GIF, or SVG asset inside the ZIP. The importer stores this image as the local GREYHAVEN map background and uses it for the player PNG export. `mapSize` must describe the coordinate dimensions used by the bundled NPCs, markers, zones, and roads; the importer scales them to the editor's current 1254×1254 map canvas. The original map asset is retained locally in the browser's storage and is not uploaded to the repository.
+A bundle manifest may include `mapImage` with a path to a JPG, JPEG, PNG, WebP, GIF, or SVG asset inside the ZIP. Legacy `mapImage` fields are ignored: the map background is now the canonical repository SVG and cannot be replaced by an imported raster. `mapSize` must describe the coordinate dimensions used by the bundled NPCs, markers, zones, and roads; the importer scales them to the editor's current 1536×1536 map canvas.
+
+
+## Canonical Greyhaven content seed
+
+On first load after the vector-map update, the editor adds the seven district polygons as editable territory objects, adds the canonical faction reference locations and a starter set of city services, and adds supplemental independent survivors, traders, mutants, and false-NPC records. Existing NPC records are retained; their old coordinates are replaced once with distributed points inside the district associated with their faction. The faction distribution is: Iron Watch—Northwest Contour; Kurogane—Northern Plateau coastal area; Last Light—Central District; Crimson Pack—Southwest Sector; Jade Lantern—Eastern Shore; independent records—West District and Southern Port. The Southern Port remains a neutral zone with no dominant faction. The one-time NPC placement marker is stored in the browser state to avoid moving NPCs again after a user edits their positions.
