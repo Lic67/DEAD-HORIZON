@@ -91,3 +91,8 @@ The coordinates above are only an illustrative schema example, not canonical Gre
 ## Default thematic layers
 
 The editor migrates existing browser data forward and ensures these layers exist without deleting user layers: `zones`, `roads`, `buildings`, `locations`, `loot`, `resources`, `events`, `factionObjects`, `npcs`, and `factions`. Layer rows can be reordered by drag-and-drop or the arrow controls. Each layer has its own Leaflet pane; markers, territory polygons, and route polylines follow the same visibility and stacking rules.
+
+
+### Canonical map image in ZIP bundles
+
+A bundle manifest may include `mapImage` with a path to a JPG, JPEG, PNG, WebP, GIF, or SVG asset inside the ZIP. The importer stores this image as the local GREYHAVEN map background and uses it for the player PNG export. `mapSize` must describe the coordinate dimensions used by the bundled NPCs, markers, zones, and roads; the importer scales them to the editor's current 1254×1254 map canvas. The original map asset is retained locally in the browser's storage and is not uploaded to the repository.
