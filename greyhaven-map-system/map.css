@@ -13,3 +13,6 @@ header{min-width:0;gap:8px}.brand{min-width:0;white-space:nowrap}.status{min-wid
 
 /* Individual cinematic NPC portraits from the local 5x7 atlas */
 .npc-atlas{background-image:var(--npc-atlas-url,url('./npc-portraits.jpg'));background-size:500% 700%;background-position:var(--portrait-x) var(--portrait-y);background-repeat:no-repeat;}
+
+/* Stable layer stack: drag rows to reorder; each layer owns its own Leaflet pane. */
+.layer{cursor:grab;transition:opacity .12s,outline-color .12s}.layer:active{cursor:grabbing}.layer.dragging{opacity:.42}.layer.dragover{outline:1px dashed var(--green);outline-offset:2px}.layerrow button{flex:0 0 auto}.layerrow .name{cursor:grab;user-select:none}
