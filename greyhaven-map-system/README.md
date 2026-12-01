@@ -25,7 +25,7 @@ Data currently lives in browser localStorage and is NOT synchronized, encrypted,
 
 ## Original Greyhaven cartography
 
-The map editor now uses a self-contained SVG artwork at `map-art.svg` and Leaflet's simple image coordinate system. It does not request OpenStreetMap, Carto, Esri, or real-world geospatial tiles. The base is a self-contained dark SVG vector trace of the approved neutral Greyhaven district reference, preserving its seven district layout and coastline/road linework. The map uses the source image's local coordinate space (Y: 0–1206, X: 0–1305), not latitude/longitude. Saved coordinates from the previous 1280×1180 prototype are scaled forward automatically on first load; no external basemap or real-world city data is used.
+The map editor now uses a self-contained SVG artwork at `map-art.svg` and Leaflet's simple image coordinate system. It does not request OpenStreetMap, Carto, Esri, or real-world geospatial tiles. The base is a self-contained dark SVG vector trace of the approved neutral Greyhaven district reference, preserving its seven district layout and coastline/road linework. The map uses the source image's local coordinate space (Y: 0–1206, X: 0–1305), not latitude/longitude. X increases from left to right; Leaflet's Y coordinate increases from the bottom edge upward. Saved coordinates from the previous 1280×1180 prototype are scaled forward automatically on first load; no external basemap or real-world city data is used.
 
 
 ## ZIP bundle import (single-file workflow)
@@ -62,7 +62,7 @@ The Data tab accepts a ZIP archive containing a root-level `greyhaven-bundle.jso
 - `portraitAtlas` points to a local image in the ZIP. The atlas is stored locally in this browser and used for NPC `portraitIndex` values (the current atlas layout is 5 columns by 7 rows).
 - Layers are added if their IDs do not already exist. Existing layer settings are not overwritten.
 - Objects are merged by ID when supplied, otherwise by name; existing object IDs are preserved.
-- Supported bundle collections: `npcs`, `markers`, `zones`, and `roads`, plus thematic marker collections `buildings`, `locations`, `loot`, `resources`, `events`, and `factionObjects`. Roads are true polylines, not point markers: each road needs `points: [[Y, X], [Y, X], ...]` with at least two points. Territory contours need at least three points. Coordinates use the editor's local image system (Y: 0–1206, X: 0–1305), not geographic latitude/longitude. Set `mapSize` in new bundles to prevent legacy-coordinate scaling.
+- Supported bundle collections: `npcs`, `markers`, `zones`, and `roads`, plus thematic marker collections `buildings`, `locations`, `loot`, `resources`, `events`, and `factionObjects`. Roads are true polylines, not point markers: each road needs `points: [[Y, X], [Y, X], ...]` with at least two points. Territory contours need at least three points. Coordinates use the editor's local image system (Y: 0–1206, X: 0–1305), not geographic latitude/longitude. Set `mapSize: {"width": 1305, "height": 1206}` in new bundles to prevent legacy-coordinate scaling.
 - Import is additive/update-oriented. Back up the map before importing large updates. Browser storage limits still apply.
 
 
