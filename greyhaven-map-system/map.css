@@ -37,3 +37,6 @@ header{min-width:0;gap:8px}.brand{min-width:0;white-space:nowrap}.status{min-wid
 .layerTools{display:flex;width:100%;min-width:0;box-sizing:border-box}
 .layerTools input[type=range]{width:auto!important;min-width:0;flex:1 1 auto}
 @media(max-width:600px){.sidebar{width:min(88vw,340px)}.layer{padding:10px}.layerTitle{overflow-wrap:break-word}}
+
+/* Supplemental character portraits: a dedicated 4x3 local vector atlas. */
+.npc-extra-atlas{background-image:url('./npc-extra-portraits.svg?v=extra-portraits-v1-20261201');background-size:400% 300%;background-position:var(--extra-x) var(--extra-y);background-repeat:no-repeat;image-rendering:pixelated}
