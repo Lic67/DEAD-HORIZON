@@ -52,7 +52,7 @@ async function importBundleFile(file){
     if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('В списке '+type+' есть повреждённая запись.');
     const o={...raw};o.name=String(o.name||'').trim();
     if(!o.name)throw Error('В списке '+type+' есть запись без названия.');
-    if(o.imageAsset){o.imageUrl=await asset(o.imageAsset);delete o.imageAsset}
+    if(o.imageAsset){o.imageUrl=await asset(o.imageAsset);delete o.imageAsset;if(type==='npc'){o.portraitId=String(o.portraitId||o.id||'');delete o.portraitIndex}}
     if(type==='road'||type==='zone'){if(Array.isArray(o.points))o.points=o.points.map(p=>[Number(p?.[0])*scaleY,Number(p?.[1])*scaleX])}else{if(o.lat!=null)o.lat=Number(o.lat)*scaleY;if(o.lng!=null)o.lng=Number(o.lng)*scaleX}const requested=String(o.layer||defaultLayer||'');
     const layer=layerBy(requested)||ensureLayer(requested||defaultLayer||'locations',requested||collectionMap[defaultLayer]||'ОБЪЕКТЫ');
     o.layer=layer.id;
@@ -67,8 +67,7 @@ async function importBundleFile(file){
     }
     const key=o.id?String(o.id):o.name.toLocaleLowerCase('ru');
     const existing=arr.find(x=>(o.id&&String(x.id)===key)||String(x.name||'').trim().toLocaleLowerCase('ru')===o.name.toLocaleLowerCase('ru'));
-    if(existing)Object.assign(existing,o,{id:existing.id});
-    else arr.push({...o,id:o.id||crypto.randomUUID()});
+    if(existing){if(type==='npc'&&o.imageUrl)delete existing.portraitIndex;Object.assign(existing,o,{id:existing.id})}else arr.push({...o,id:o.id||crypto.randomUUID()});
     count++;
    }
    return count;
