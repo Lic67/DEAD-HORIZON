@@ -16,3 +16,6 @@ header{min-width:0;gap:8px}.brand{min-width:0;white-space:nowrap}.status{min-wid
 
 /* Stable layer stack: drag rows to reorder; each layer owns its own Leaflet pane. */
 .layer{cursor:grab;transition:opacity .12s,outline-color .12s}.layer:active{cursor:grabbing}.layer.dragging{opacity:.42}.layer.dragover{outline:1px dashed var(--green);outline-offset:2px}.layerrow button{flex:0 0 auto}.layerrow .name{cursor:grab;user-select:none}
+
+/* Layer names stay readable at a glance; descriptions explain each layer in the list. */
+.layerTitle{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.layerrow .name{flex:initial;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;color:var(--text)}.layerDesc{display:block;color:var(--muted);font-size:9px;line-height:1.3;white-space:normal;overflow-wrap:anywhere;user-select:none}
