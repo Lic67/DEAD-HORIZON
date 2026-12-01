@@ -45,3 +45,6 @@ header{min-width:0;gap:8px}.brand{min-width:0;white-space:nowrap}.status{min-wid
 .map-object-marker{background:transparent!important;border:0!important;display:flex;align-items:center;justify-content:center}
 .map-object-marker svg{display:block;width:28px;height:28px;overflow:visible;filter:drop-shadow(0 1px 2px #020906) drop-shadow(0 0 2px #020906)}
 .map-object-marker svg use{pointer-events:none}
+
+/* Supplemental portraits now use the same cinematic raster treatment as the faction atlas: 3 columns × 2 rows. */
+.npc-extra-atlas{background-image:url('./npc-extra-portraits.svg?v=extra-photo-v1-20261201);background-size:300% 200%;background-position:var(--extra-x) var(--extra-y);background-repeat:no-repeat;image-rendering:auto}
