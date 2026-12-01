@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="288" viewBox="0 0 384 288">
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#17271f"/><stop offset="1" stop-color="#07110d"/></linearGradient>
+ <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 3H4" stroke="#b3c5b5" stroke-opacity=".09" stroke-width=".6"/></pattern>
+ <pattern id="dust" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="2" r=".45" fill="#d3d5bd" opacity=".22"/><circle cx="5" cy="6" r=".4" fill="#d3d5bd" opacity=".16"/></pattern>
+ <clipPath id="cell"><rect width="96" height="96"/></clipPath>
+</defs>
+<!-- Marta Keller: field medic -->
+<g transform="translate(0 0)" clip-path="url(#cell)">
+ <rect width="96" height="96" fill="url(#bg)"/><path d="M0 36L17 23 25 36 37 19 52 34 68 18 96 37V96H0Z" fill="#101b15"/>
+ <path d="M7 96Q12 69 34 64L61 64Q84 70 90 96Z" fill="#354a37"/><path d="M35 64L48 76 61 64 72 96H24Z" fill="#17261d"/><rect x="41" y="56" width="14" height="13" fill="#9e7659"/>
+ <path d="M28 34Q29 13 49 12Q70 14 69 40L64 58Q58 69 47 68Q32 65 28 48Z" fill="#b88768"/><path d="M26 40Q20 14 43 7Q65 3 73 26L68 42 62 29 48 24 34 31 30 47Z" fill="#20201b"/><path d="M30 45Q24 62 38 70L27 68 21 55Z M66 43Q72 58 60 69L72 67 77 53Z" fill="#25241e"/>
+ <path d="M36 42L44 42M54 42L62 42" stroke="#33271f" stroke-width="2"/><circle cx="40" cy="45" r="2" fill="#171915"/><circle cx="58" cy="45" r="2" fill="#171915"/><path d="M48 47L45 56 50 57M42 61Q49 64 56 60" fill="none" stroke="#754c3b" stroke-width="1.5"/>
+ <path d="M8 96L18 72 34 66 40 77 29 96Z M88 96L77 72 62 66 57 77 69 96Z" fill="#50694b"/><rect x="14" y="78" width="13" height="13" rx="1" fill="#b8bca1"/><path d="M19 80H22V84H26V87H22V91H19V87H15V84H19Z" fill="#9d4038"/>
+ <rect width="96" height="96" fill="url(#dust)"/><rect width="96" height="96" fill="url(#scan)"/>
+</g>
+<!-- Noah Beckett: radio technician -->
+<g transform="translate(96 0)" clip-path="url(#cell)">
+ <rect width="96" height="96" fill="url(#bg)"/><path d="M0 28L24 15 38 31 57 12 96 29V96H0Z" fill="#101a16"/>
+ <path d="M7 96Q15 70 34 65L63 65Q84 72 89 96Z" fill="#38423b"/><path d="M34 64L48 77 62 64 74 96H22Z" fill="#17221e"/><rect x="41" y="56" width="14" height="14" fill="#bd8c68"/>
+ <path d="M28 36Q30 13 49 13Q69 13 69 38L64 60Q57 69 47 68Q32 65 28 48Z" fill="#c18d6a"/><path d="M25 37Q22 12 46 7Q69 6 73 28L67 41 61 25 47 20 33 29 30 43Z" fill="#30271f"/>
+ <path d="M22 33Q17 35 20 54Q22 65 29 62L29 37Z M73 33Q80 37 77 54Q75 65 68 62L68 37Z" fill="#282d2a" stroke="#77847b" stroke-width="3"/><path d="M32 43H45V51H32Z M52 43H65V51H52Z" fill="none" stroke="#1b2521" stroke-width="2"/><path d="M45 47H52" stroke="#1b2521" stroke-width="2"/><circle cx="39" cy="47" r="2" fill="#161b17"/><circle cx="58" cy="47" r="2" fill="#161b17"/><path d="M48 49L45 57 50 58M42 62Q49 64 56 61" fill="none" stroke="#744e3d" stroke-width="1.5"/>
+ <path d="M9 96L18 73 35 66 48 78 61 66 79 74 89 96Z" fill="#4a554d"/><path d="M13 78L23 73M75 76L84 83" stroke="#8c9a8d" stroke-width="2"/><rect width="96" height="96" fill="url(#dust)"/><rect width="96" height="96" fill="url(#scan)"/>
+</g>
+<!-- Evelyn Hart: scavenger -->
+<g transform="translate(192 0)" clip-path="url(#cell)">
+ <rect width="96" height="96" fill="url(#bg)"/><path d="M0 35L17 18 32 29 55 11 76 28 96 19V96H0Z" fill="#0d1813"/>
+ <path d="M7 96Q13 68 34 64L63 64Q85 71 90 96Z" fill="#3c483a"/><path d="M31 62L48 78 64 62 75 96H21Z" fill="#1d2b22"/>
+ <path d="M17 51Q13 15 47 7Q80 10 79 55L68 74 48 68 29 75Z" fill="#29372e"/><path d="M28 37Q31 18 49 17Q67 18 68 42L62 59Q57 67 48 66Q35 63 29 51Z" fill="#bd9877"/><path d="M25 43Q24 22 46 12L70 23 77 48 65 38 59 25 42 29 31 45Z" fill="#18231d"/>
+ <path d="M29 52L67 52 65 64 48 72 31 63Z" fill="#202c25"/><path d="M35 44L43 44M54 44L62 44" stroke="#463a2e" stroke-width="2"/><circle cx="39" cy="47" r="2" fill="#191c18"/><circle cx="58" cy="47" r="2" fill="#191c18"/><path d="M48 48L46 55" stroke="#785c48" stroke-width="1.5"/>
+ <path d="M8 96L18 74 31 67 40 76 28 96Z M88 96L78 74 64 67 57 76 70 96Z" fill="#4e604b"/><path d="M15 81L30 88M82 80L69 89" stroke="#9d9c7d" stroke-width="2"/><rect width="96" height="96" fill="url(#dust)"/><rect width="96" height="96" fill="url(#scan)"/>
+</g>
+<!-- John Rivers: water carrier -->
+<g transform="translate(288 0)" clip-path="url(#cell)">
+ <rect width="96" height="96" fill="url(#bg)"/><path d="M0 31L19 17 36 30 55 15 75 27 96 18V96H0Z" fill="#101a15"/>
+ <path d="M6 96Q12 69 34 65L62 65Q83 70 90 96Z" fill="#414b40"/><path d="M35 63L49 77 63 63 74 96H23Z" fill="#222b24"/><rect x="41" y="57" width="14" height="14" fill="#a8785d"/>
+ <path d="M28 37Q28 15 49 14Q70 15 69 39L65 59Q57 73 47 69Q33 67 28 49Z" fill="#b17f60"/><path d="M23 34Q21 15 45 8Q69 6 74 28L69 40 63 25 45 21 31 31 29 42Z" fill="#3c4038"/><path d="M29 51Q35 64 48 64Q61 63 67 51L63 66 52 72 40 69 31 63Z" fill="#69675a"/><path d="M35 44L43 45M55 45L63 44" stroke="#493a30" stroke-width="2"/><circle cx="39" cy="47" r="2" fill="#171a16"/><circle cx="59" cy="47" r="2" fill="#171a16"/><path d="M49 49L46 57 51 58" fill="none" stroke="#714b3a" stroke-width="1.5"/>
+ <path d="M18 29Q20 9 49 8Q76 8 78 30L68 29 62 20 43 19 29 26Z" fill="#333a34"/><path d="M19 28L78 29" stroke="#6b7469" stroke-width="4"/><path d="M9 96L18 75 34 67 48 80 62 67 79 75 88 96Z" fill="#505b4b"/><rect width="96" height="96" fill="url(#dust)"/><rect width="96" height="96" fill="url(#scan)"/>
+</g>
+<!-- Eddie Kane: independent trader -->
+<g transform="translate(0 96)" clip-path="url(#cell)">
+ <rect width="96" height="96" fill="url(#bg)"/><path d="M0 30L19 15 38 30 56 13 78 31 96 19V96H0Z" fill="#0d1712"/>
+ <path d="M6 96Q13 70 34 65L63 65Q84 72 90 96Z" fill="#4a4b3d"/><path d="M34 63L48 79 63 63 75 96H21Z" fill="#20251e"/><rect x="41" y="56" width="14" height="15" fill="#b77e5e"/>
+ <path d="M28 36Q28 13 49 12Q70 14 69 39L64 57Q57 69 48 68Q33 66 28 48Z" fill="#c18b68"/><path d="M25 35Q22 13 45 7Q68 6 73 27L68 43 62 25 47 20 33 29Z" fill="#2a241e"/><path d="M31 52Q37 66 49 66Q62 65 66 52L62 67 50 74 38 69Z" fill="#41352c"/><path d="M34 44L43 44M54 44L63 44" stroke="#4b352a" stroke-width="2"/><circle cx="39" cy="47" r="2" fill="#151a15"/><circle cx="58" cy="47" r="2" fill="#151a15"/><path d="M49 48L46 57 51 58" fill="none" stroke="#79503b" stroke-width="1.5"/>
+ <path d="M8 96L18 73 34 67 48 78 62 67 79 74 89 96Z" fill="#5b5946"/><path d="M26 75L48 87 70 75" fill="none" stroke="#9c8b67" stroke-width="4"/><rect width="96" height="96" fill="url(#dust)"/><rect width="96" height="96" fill="url(#scan)"/>
+</g>
+<!-- Salma Haddad: medicine trader -->
+<g transform="translate(96 96)" clip-path="url(#cell)">
+ <rect width="96" height="96" fill="url(#bg)"/><path d="M0 30L21 18 36 29 56 11 77 28 96 17V96H0Z" fill="#101b16"/>
+ <path d="M6 96Q12 70 34 65L62 65Q84 71 90 96Z" fill="#405242"/><path d="M32 64L48 79 64 64 74 96H21Z" fill="#18271e"/><rect x="41" y="56" width="14" height="13" fill="#9b735c"/>
+ <path d="M20 46Q18 11 48 8Q79 10 77 47L67 66 49 72 29 64Z" fill="#334338"/><path d="M30 39Q32 18 49 18Q66 18 67 40L62 57Q56 66 48 65Q35 62 30 49Z" fill="#bd8c6b"/><path d="M24 41Q26 10 49 10Q74 11 74 40L65 31 60 20 45 25 31 37Z" fill="#26372c"/><path d="M33 44L43 44M54 44L63 44" stroke="#4d3a2d" stroke-width="2"/><circle cx="39" cy="47" r="2" fill="#171b17"/><circle cx="58" cy="47" r="2" fill="#171b17"/><path d="M48 48L46 56 50 57M42 61Q48 64 55 60" fill="none" stroke="#7b5140" stroke-width="1.5"/>
+ <path d="M8 96L17 74 34 66 48 78 62 66 80 74 89 96Z" fill="#52674d"/><path d="M18 79L29 89 40 78" fill="none" stroke="#a3a17b" stroke-width="2"/><rect width="96" height="96" fill="url(#dust)"/><rect width="96" height="96" fill="url(#scan)"/>
+</g>
+<!-- Viktor Ross: mechanic -->
+<g transform="translate(192 96)" clip-path="url(#cell)">
+ <rect width="96" height="96" fill="url(#bg)"/><path d="M0 31L18 17 37 30 57 14 77 29 96 19V96H0Z" fill="#0e1813"/>
+ <path d="M7 96Q12 69 34 65L62 65Q85 71 90 96Z" fill="#3c4a43"/><path d="M34 64L48 78 62 64 74 96H22Z" fill="#1c2a25"/><rect x="41" y="56" width="14" height="14" fill="#b17d5c"/>
+ <path d="M28 37Q29 14 49 13Q70 14 69 39L65 58Q57 68 48 68Q33 66 28 48Z" fill="#ba8968"/><path d="M23 33Q24 13 47 8Q68 9 73 28L68 37 61 23 47 20 31 29Z" fill="#2d302c"/><path d="M29 51Q39 64 49 64Q59 64 67 51L62 66 50 72 38 68Z" fill="#4b4035"/><path d="M34 44L43 44M54 44L63 44" stroke="#49372c" stroke-width="2"/><circle cx="39" cy="47" r="2" fill="#171a17"/><circle cx="58" cy="47" r="2" fill="#171a17"/><path d="M49 48L46 56 51 57" fill="none" stroke="#80543d" stroke-width="1.5"/><path d="M33 18Q47 5 64 17L70 25 26 25Z" fill="#202a25"/>
+ <path d="M8 96L17 74 34 67 48 80 62 67 80 75 90 96Z" fill="#505a50"/><path d="M70 76L81 85M75 72L86 82" stroke="#b0a16c" stroke-width="2"/><rect width="96" height="96" fill="url(#dust)"/><rect width="96" height="96" fill="url(#scan)"/>
+</g>
+<!-- Mutant 01 -->
+<g transform="translate(288 96)" clip-path="url(#cell)">
+ <rect width="96" height="96" fill="#111a16"/><path d="M0 30L22 15 37 30 61 10 96 30V96H0Z" fill="#0b1410"/>
+ <path d="M6 96Q12 68 35 64L62 64Q84 71 90 96Z" fill="#2d3730"/><path d="M30 63L48 79 66 63 76 96H19Z" fill="#17231c"/>
+ <path d="M28 36Q27 12 49 11Q72 14 70 42L65 62Q58 71 47 68Q31 65 28 48Z" fill="#9b9d88"/><path d="M24 40Q19 12 46 7Q68 7 76 30L68 43 61 25 46 22 32 34Z" fill="#222b25"/><path d="M34 44L43 44M54 44L63 44" stroke="#33382d" stroke-width="2"/><ellipse cx="39" cy="47" rx="3" ry="2.5" fill="#d6ad50"/><ellipse cx="59" cy="47" rx="3" ry="2.5" fill="#d6ad50"/><path d="M49 48L45 59 51 61M40 64L47 67 58 63" fill="none" stroke="#4b5144" stroke-width="2"/><path d="M31 34L25 52 33 61M66 31L72 51 64 62" fill="none" stroke="#3b453a" stroke-width="3"/>
+ <rect width="96" height="96" fill="url(#dust)"/><rect width="96" height="96" fill="url(#scan)"/>
+</g>
+<!-- Mutant 02 -->
+<g transform="translate(0 192)" clip-path="url(#cell)">
+ <rect width="96" height="96" fill="#111a16"/><path d="M0 32L18 16 38 30 59 11 96 29V96H0Z" fill="#0a1410"/>
+ <path d="M7 96Q14 71 35 65L64 65Q84 72 90 96Z" fill="#303c34"/><path d="M31 63L48 78 64 63 75 96H20Z" fill="#18241d"/>
+ <path d="M29 35Q30 11 48 10Q69 11 68 40L64 60Q56 72 45 67Q31 62 29 47Z" fill="#a7a28c"/><path d="M26 36Q25 12 47 7Q66 8 73 28L66 42 61 23 47 19 32 29Z" fill="#242a24"/><path d="M33 43L42 42M53 45L61 43" stroke="#4a4537" stroke-width="2"/><circle cx="38" cy="46" r="2.3" fill="#d1a34b"/><circle cx="58" cy="47" r="1.6" fill="#c99a45"/><path d="M48 48L44 57 49 58M36 61L46 65 60 58" fill="none" stroke="#4b4439" stroke-width="2"/><path d="M30 31L40 37 34 52 43 59 37 68M64 31L58 39 65 51" fill="none" stroke="#56584b" stroke-width="2"/>
+ <rect width="96" height="96" fill="url(#dust)"/><rect width="96" height="96" fill="url(#scan)"/>
+</g>
+<!-- Mutant 03 -->
+<g transform="translate(96 192)" clip-path="url(#cell)">
+ <rect width="96" height="96" fill="#111a16"/><path d="M0 31L18 17 38 30 57 11 96 29V96H0Z" fill="#0a1410"/>
+ <path d="M3 96Q9 67 33 63L66 63Q89 71 94 96Z" fill="#313b33"/><path d="M29 64L48 81 67 64 79 96H17Z" fill="#1b271f"/>
+ <path d="M24 36Q24 9 49 8Q74 10 73 40L68 63Q58 75 46 70Q28 66 24 48Z" fill="#8f9585"/><path d="M20 38Q17 11 43 5Q67 3 78 28L69 43 61 22 44 19 29 31Z" fill="#242b26"/><path d="M29 44L41 42M55 42L66 43" stroke="#42473c" stroke-width="2"/><circle cx="37" cy="47" r="3" fill="#d7a84c"/><circle cx="60" cy="47" r="3" fill="#d7a84c"/><path d="M49 48L45 59 53 60M35 65L48 70 62 63" fill="none" stroke="#4c4e43" stroke-width="2.5"/><path d="M27 29L18 51 29 64M69 27L78 48 68 66" fill="none" stroke="#424a40" stroke-width="4"/>
+ <rect width="96" height="96" fill="url(#dust)"/><rect width="96" height="96" fill="url(#scan)"/>
+</g>
+<!-- False NPC 01: radio voice -->
+<g transform="translate(192 192)" clip-path="url(#cell)">
+ <rect width="96" height="96" fill="#07110e"/><path d="M0 0H96V96H0Z" fill="#101b17"/><path d="M9 96L15 54 27 30 48 18 68 31 82 59 88 96Z" fill="#1b2821"/><ellipse cx="49" cy="46" rx="20" ry="28" fill="#68736a" opacity=".6"/><path d="M28 36Q30 13 49 12Q70 15 69 38L65 63 47 74 31 61Z" fill="#18221c"/><path d="M34 44L44 44M54 44L64 44" stroke="#b5c5b4" stroke-width="2"/><path d="M0 22H96M0 31H96M0 43H96M0 58H96M0 69H96M0 81H96" stroke="#8da99a" stroke-opacity=".65" stroke-width="2"/><path d="M12 14L20 14 20 18 29 18 29 12 37 12M57 74L63 74 63 69 72 69 72 76 84 76" fill="none" stroke="#6ed4b0" stroke-width="2"/><rect width="96" height="96" fill="url(#scan)"/><rect width="96" height="96" fill="url(#dust)"/>
+</g>
+<!-- False NPC 02: figure at the crossing -->
+<g transform="translate(288 192)" clip-path="url(#cell)">
+ <rect width="96" height="96" fill="#07110e"/><path d="M0 0H96V96H0Z" fill="#101a15"/><path d="M6 96L13 69 24 46 35 29 48 21 63 29 76 48 86 96Z" fill="#111a15"/><path d="M23 52Q18 14 49 9Q78 13 73 55L63 74 48 81 31 70Z" fill="#202a23"/><path d="M29 38Q33 19 49 18Q66 19 69 39L62 62 48 70 34 61Z" fill="#101713"/><path d="M35 44L43 44M54 44L63 44" stroke="#9eb99f" stroke-width="2"/><ellipse cx="39" cy="47" rx="3" ry="2" fill="#b4d7a2"/><ellipse cx="59" cy="47" rx="3" ry="2" fill="#b4d7a2"/><path d="M48 50L48 61" stroke="#28382d" stroke-width="2"/><path d="M0 85L96 85M0 91L96 91" stroke="#6e8874" stroke-opacity=".28" stroke-width="2"/><rect width="96" height="96" fill="url(#dust)"/><rect width="96" height="96" fill="url(#scan)"/>
+</g>
+</svg>
