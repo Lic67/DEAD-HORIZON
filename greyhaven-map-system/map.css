@@ -26,3 +26,14 @@ header{min-width:0;gap:8px}.brand{min-width:0;white-space:nowrap}.status{min-wid
 
 /* Layer list layout repair: keep names on full-width rows and move actions below. */
 .layerrow{display:grid;grid-template-columns:16px minmax(0,1fr);align-items:start;gap:8px;min-width:0}.layerrow>.vis{width:16px;min-width:16px;max-width:16px;height:16px;flex:0 0 16px;margin:2px 0 0;padding:0}.layerTitle{display:block;flex:1 1 auto;min-width:0;max-width:100%;overflow:hidden}.layerrow .name{display:block;width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:1.35}.layerDesc{display:block;max-width:100%;overflow-wrap:anywhere}.layerActions{grid-column:1/-1;display:flex;justify-content:flex-end;gap:6px;min-width:0}.layerActions button{width:30px;min-width:30px;max-width:30px;height:30px;padding:2px;margin:0;flex:0 0 30px}.layerTools{display:flex;align-items:center;gap:8px;min-width:0}.layerTools input[type=range]{width:auto;min-width:0;flex:1 1 auto}.layerTools input[type=color]{flex:0 0 30px}
+
+/* Final responsive layer-row sizing: prevent grid shrink-to-content on narrow viewports. */
+.layer{display:block;width:100%;min-width:0;box-sizing:border-box}
+.layerrow{display:grid!important;grid-template-columns:20px minmax(0,1fr)!important;grid-template-rows:auto auto;width:100%!important;min-width:0!important;box-sizing:border-box;align-items:start}
+.layerrow>.vis{grid-column:1;grid-row:1;width:16px!important;min-width:16px!important;max-width:16px!important;height:16px;margin:2px 0 0;padding:0}
+.layerrow>.layerTitle{grid-column:2;grid-row:1;display:block!important;width:100%!important;min-width:0!important;max-width:none!important;box-sizing:border-box}
+.layerrow .name{display:block;width:100%;min-width:0;white-space:normal;overflow-wrap:break-word;word-break:normal;line-height:1.35}
+.layerrow>.layerActions{grid-column:1/-1;grid-row:2;display:flex;width:100%;min-width:0;justify-content:flex-end;flex-wrap:nowrap}
+.layerTools{display:flex;width:100%;min-width:0;box-sizing:border-box}
+.layerTools input[type=range]{width:auto!important;min-width:0;flex:1 1 auto}
+@media(max-width:600px){.sidebar{width:min(88vw,340px)}.layer{padding:10px}.layerTitle{overflow-wrap:break-word}}
